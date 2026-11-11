@@ -9,7 +9,7 @@ import { getDownloadableUrl } from "@/lib/utils";
 export default function About() {
   const [projectCount, setProjectCount] = useState(8);
   const [certCount, setCertCount] = useState(10);
-  const [cvUrl, setCvUrl] = useState("/assets/CV-ATS-Haikal.pdf");
+  const [cvUrl, setCvUrl] = useState("/api/cv");
 
   useEffect(() => {
     const fetchData = async () => {

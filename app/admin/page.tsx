@@ -6,6 +6,7 @@ import {
   doc, query, orderBy, setDoc
 } from "firebase/firestore";
 import { db } from "@/firebase";
+import { DocumentUploadInput } from "@/app/components/DocumentUploadInput";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type AdminTab = "projects" | "certificates" | "tech" | "settings";
@@ -875,7 +876,6 @@ function TechStackTab() {
 function SettingsTab() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState(false);
   const [cvUrl, setCvUrl] = useState("");
 
   const load = useCallback(async () => {
@@ -927,48 +927,28 @@ function SettingsTab() {
       {loading ? (
         <div className="h-40 rounded-xl bg-white/3 animate-pulse" />
       ) : (
-        <form onSubmit={handleSave} className="bg-white/[0.02] border border-white/5 rounded-2xl p-6.5 flex flex-col gap-5">
-          <Field label="CV URL (Upload or paste link)">
-            <div className="flex flex-col gap-3">
-              <input 
-                type="text" 
-                className={inputCls} 
-                value={cvUrl} 
-                onChange={e => setCvUrl(e.target.value)} 
-                placeholder="https://..." 
-              />
-              <div className="flex items-center gap-3">
-                <span className="text-white/40 text-xs">Or upload PDF:</span>
-                <input
-                  type="file"
-                  accept="application/pdf"
-                  className="text-xs text-white/50 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-white/10 file:text-white/70 hover:file:bg-white/20 transition-all cursor-pointer"
-                  onChange={async (e) => {
-                    const file = e.target.files?.[0];
-                    if (file) {
-                      setUploading(true);
-                      try {
-                        const url = await uploadFile(file);
-                        setCvUrl(url);
-                      } catch (err: unknown) {
-                        if (err instanceof Error) {
-                          alert(err.message || "Upload gagal");
-                        } else {
-                          alert("Upload gagal");
-                        }
-                      } finally {
-                        setUploading(false);
-                      }
-                    }
-                  }}
-                />
-                {uploading && <span className="text-red-400 text-xs animate-pulse">Mengunggah file...</span>}
-              </div>
-            </div>
+        <form onSubmit={handleSave} className="bg-white/[0.02] border border-white/5 rounded-2xl p-6.5 flex flex-col gap-6">
+          <DocumentUploadInput
+            label="File Curriculum Vitae (PDF)"
+            value={cvUrl}
+            onChange={(url) => setCvUrl(url)}
+            helperText="File ini akan diunduh saat pengunjung menekan tombol 'Download CV' di website."
+            accept="application/pdf,.pdf"
+            maxSizeMB={10}
+          />
+
+          <Field label="Atau Gunakan Link Eksternal (Opsional)">
+            <input 
+              type="text" 
+              className={inputCls} 
+              value={cvUrl} 
+              onChange={e => setCvUrl(e.target.value)} 
+              placeholder="/api/cv atau tautan Google Drive / link PDF..." 
+            />
           </Field>
           
           <div className="pt-2">
-            <button type="submit" disabled={saving || uploading} className="px-6 py-2.5 rounded-xl bg-red-500 text-white text-sm font-semibold hover:bg-red-600 disabled:opacity-50 transition-all">
+            <button type="submit" disabled={saving} className="px-6 py-2.5 rounded-xl bg-red-500 text-white text-sm font-semibold hover:bg-red-600 disabled:opacity-50 transition-all cursor-pointer">
               {saving ? "Menyimpan..." : "Simpan Pengaturan"}
             </button>
           </div>
