@@ -8,7 +8,8 @@ import Link from "next/link";
 // ─── Tech Stack Icon Helper ──────────────────────────────────────────────────
 const getTechIcon = (skill: string) => {
   const s = skill.toLowerCase().trim();
-  const devicon = (name: string) => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${name}/${name}-original.svg`;
+  const devicon = (name: string) =>
+    `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${name}/${name}-original.svg`;
   const simple = (name: string) => `https://cdn.simpleicons.org/${name}`;
 
   // ── Frontend ──
@@ -55,8 +56,10 @@ const getTechIcon = (skill: string) => {
   // ── Cloud & Storage ──
   if (s.includes("cloudinary")) return simple("cloudinary");
   if (s.includes("firebase")) return devicon("firebase");
-  if (s.includes("aws") || s.includes("amazon")) return simple("amazonwebservices");
-  if (s.includes("gcp") || s.includes("google cloud")) return simple("googlecloud");
+  if (s.includes("aws") || s.includes("amazon"))
+    return simple("amazonwebservices");
+  if (s.includes("gcp") || s.includes("google cloud"))
+    return simple("googlecloud");
   if (s.includes("azure")) return devicon("azure");
   if (s.includes("vercel")) return simple("vercel");
   if (s.includes("netlify")) return simple("netlify");
@@ -73,13 +76,16 @@ const getTechIcon = (skill: string) => {
   if (s.includes("copilot")) return simple("githubcopilot");
   if (s.includes("cursor")) return simple("cursor");
 
-
-
   // ── Tools & Dev ──
   if (s.includes("git") && !s.includes("github")) return devicon("git");
   if (s.includes("github")) return devicon("github");
   if (s.includes("gitlab")) return devicon("gitlab");
-  if (s.includes("vscode") || s.includes("vs code") || s.includes("visual studio code")) return devicon("vscode");
+  if (
+    s.includes("vscode") ||
+    s.includes("vs code") ||
+    s.includes("visual studio code")
+  )
+    return devicon("vscode");
   if (s.includes("postman")) return devicon("postman");
   if (s.includes("insomnia")) return simple("insomnia");
   if (s.includes("linux")) return devicon("linux");
@@ -90,7 +96,8 @@ const getTechIcon = (skill: string) => {
   // ── Design & Creative ──
   if (s.includes("figma")) return "/icons/figma.svg";
   if (s.includes("lightroom")) return "/icons/lightroom.svg";
-  if (s.includes("davinci") || s.includes("da vinci")) return "/icons/davinci.svg";
+  if (s.includes("davinci") || s.includes("da vinci"))
+    return "/icons/davinci.svg";
   if (s.includes("capcut") || s.includes("cap cut")) return "/icons/capcut.svg";
   if (s.includes("canva")) return "/icons/canva.svg";
   if (s.includes("photoshop")) return devicon("photoshop");
@@ -109,16 +116,17 @@ const isDarkIcon = (skill: string) => {
     s.includes("github") ||
     s.includes("vercel") ||
     s.includes("railway") ||
-    s.includes("nextjs") || s.includes("next") ||
+    s.includes("nextjs") ||
+    s.includes("next") ||
     s.includes("express") ||
-    s.includes("github copilot") || s.includes("copilot") ||
+    s.includes("github copilot") ||
+    s.includes("copilot") ||
     s.includes("cursor") ||
     s.includes("anthropic") ||
-    s === "claude" || s.startsWith("claude ")
+    s === "claude" ||
+    s.startsWith("claude ")
   );
 };
-
-
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type Tab = "projects" | "certificates" | "tech";
@@ -236,7 +244,7 @@ export default function Portofolio() {
           snap.docs.map((doc) => ({
             id: doc.id,
             ...(doc.data() as Omit<CertItem, "id">),
-          }))
+          })),
         );
       } catch (err) {
         console.error("Failed to fetch certificates:", err);
@@ -260,14 +268,20 @@ export default function Portofolio() {
               return {
                 id: doc.id,
                 ...data,
-                skills: ["Figma", "Lightroom Classic", "DaVinci", "CapCut", "Canva"],
+                skills: [
+                  "Figma",
+                  "Lightroom Classic",
+                  "DaVinci",
+                  "CapCut",
+                  "Canva",
+                ],
               };
             }
             return {
               id: doc.id,
               ...data,
             };
-          })
+          }),
         );
       } catch (err) {
         console.error("Failed to fetch techStack:", err);
@@ -289,17 +303,20 @@ export default function Portofolio() {
 
   // ─── Render ──────────────────────────────────────────────────────────────────
   return (
-    <section id="projects" className="min-h-screen flex items-center justify-center px-6 py-24 relative">
+    <section
+      id="projects"
+      className="min-h-screen flex items-center justify-center px-6 py-24 relative"
+    >
       <div className="container mx-auto flex flex-col gap-12 max-w-5xl">
-
         {/* Title and Subtitle */}
         <div className="text-center">
           <h2 className="text-4xl md:text-5xl font-extrabold text-red-400">
             Portfolio Showcase
           </h2>
           <p className="text-white/60 text-sm sm:text-base mt-4 max-w-2xl mx-auto leading-relaxed">
-            Explore my journey through projects, certifications, and technical expertise.
-            Each section represents a milestone in my continuous learning path.
+            Explore my journey through projects, certifications, and technical
+            expertise. Each section represents a milestone in my continuous
+            learning path.
           </p>
         </div>
 
@@ -314,8 +331,19 @@ export default function Portofolio() {
                 : "border border-transparent text-white/50 hover:text-white"
             }`}
           >
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" className="w-4 h-4">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="w-4 h-4"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"
+              />
             </svg>
             Projects
           </button>
@@ -329,8 +357,19 @@ export default function Portofolio() {
                 : "border border-transparent text-white/50 hover:text-white"
             }`}
           >
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" className="w-4 h-4">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138z" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="w-4 h-4"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138z"
+              />
             </svg>
             Certificates
           </button>
@@ -344,9 +383,24 @@ export default function Portofolio() {
                 : "border border-transparent text-white/50 hover:text-white"
             }`}
           >
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" className="w-4 h-4">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.39.43 1.007.093 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.398 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.337.443.298 1.06-.093 1.45l-.774.773a1.125 1.125 0 01-1.449.093l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.08-.424-.393-.764-.79-.93-.398-.164-.854-.142-1.204.108l-.738.527a1.125 1.125 0 01-1.448-.093l-.774-.774a1.125 1.125 0 01-.093-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.108-1.204l-.527-.738a1.125 1.125 0 01.093-1.45l.774-.773a1.125 1.125 0 011.448-.093l.738.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" />
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="w-4 h-4"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.39.43 1.007.093 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.398 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.337.443.298 1.06-.093 1.45l-.774.773a1.125 1.125 0 01-1.449.093l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.08-.424-.393-.764-.79-.93-.398-.164-.854-.142-1.204.108l-.738.527a1.125 1.125 0 01-1.448-.093l-.774-.774a1.125 1.125 0 01-.093-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.108-1.204l-.527-.738a1.125 1.125 0 01.093-1.45l.774-.773a1.125 1.125 0 011.448-.093l.738.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z"
+              />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+              />
             </svg>
             Tech Stack
           </button>
@@ -355,37 +409,41 @@ export default function Portofolio() {
         {/* Projects Sub-tabs */}
         {activeTab === "projects" && (
           <div className="flex justify-center gap-3 mt-4">
-            {(["webapp", "photography", "videography"] as SubTab[]).map((sub) => (
-              <button
-                key={sub}
-                onClick={() => setActiveSubTab(sub)}
-                className={`py-2 px-6 rounded-full font-medium text-xs border tracking-wider transition-all duration-300 capitalize ${
-                  activeSubTab === sub
-                    ? "bg-red-500 border-red-500 text-white shadow-lg shadow-red-500/20"
-                    : "bg-[#0d0214] border-white/5 text-white/60 hover:text-white"
-                }`}
-              >
-                {sub === "webapp" ? "Web App" : sub.charAt(0).toUpperCase() + sub.slice(1)}
-              </button>
-            ))}
+            {(["webapp", "photography", "videography"] as SubTab[]).map(
+              (sub) => (
+                <button
+                  key={sub}
+                  onClick={() => setActiveSubTab(sub)}
+                  className={`py-2 px-6 rounded-full font-medium text-xs border tracking-wider transition-all duration-300 capitalize ${
+                    activeSubTab === sub
+                      ? "bg-red-500 border-red-500 text-white shadow-lg shadow-red-500/20"
+                      : "bg-[#0d0214] border-white/5 text-white/60 hover:text-white"
+                  }`}
+                >
+                  {sub === "webapp"
+                    ? "Web App"
+                    : sub.charAt(0).toUpperCase() + sub.slice(1)}
+                </button>
+              ),
+            )}
           </div>
         )}
 
         {/* ── Tab Contents ──────────────────────────────────────────────────── */}
         <div className="mt-8 min-h-[400px]">
-
           {/* Projects View */}
           {activeTab === "projects" && (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {loadingProjects
-                ? Array.from({ length: 3 }).map((_, i) => <CardSkeleton key={i} />)
-                : projects[activeSubTab].length === 0
-                ? (
-                  <div className="col-span-3 text-center text-white/30 py-16">
-                    <p className="text-sm">Belum ada project di kategori ini.</p>
-                  </div>
-                )
-                : projects[activeSubTab].map((p) => (
+              {loadingProjects ? (
+                Array.from({ length: 3 }).map((_, i) => (
+                  <CardSkeleton key={i} />
+                ))
+              ) : projects[activeSubTab].length === 0 ? (
+                <div className="col-span-3 text-center text-white/30 py-16">
+                  <p className="text-sm">Belum ada project di kategori ini.</p>
+                </div>
+              ) : (
+                projects[activeSubTab].map((p) => (
                   <Link
                     key={p.id}
                     href={`/projects/${p.id}`}
@@ -399,8 +457,19 @@ export default function Portofolio() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
                         <span className="flex items-center gap-1.5 text-[10px] text-white/70 tracking-wider uppercase">
-                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            className="w-3.5 h-3.5"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+                            />
                           </svg>
                           Lihat Detail
                         </span>
@@ -411,33 +480,40 @@ export default function Portofolio() {
                         <h4 className="text-white font-bold text-lg leading-snug group-hover:text-red-400 transition-colors duration-300">
                           {p.title}
                         </h4>
-                        <p className="text-white/60 text-xs sm:text-sm leading-relaxed mt-2.5">{p.desc}</p>
+                        <p className="text-white/60 text-xs sm:text-sm leading-relaxed mt-2.5">
+                          {p.desc}
+                        </p>
                       </div>
                       <div className="flex flex-wrap gap-1.5 mt-4">
                         {p.tags.map((tag) => (
-                          <span key={tag} className="px-2.5 py-0.5 text-[10px] sm:text-xs rounded-md bg-white/5 border border-white/5 text-white/60">
+                          <span
+                            key={tag}
+                            className="px-2.5 py-0.5 text-[10px] sm:text-xs rounded-md bg-white/5 border border-white/5 text-white/60"
+                          >
                             {tag}
                           </span>
                         ))}
                       </div>
                     </div>
                   </Link>
-                ))}
+                ))
+              )}
             </div>
           )}
 
           {/* Certificates View */}
           {activeTab === "certificates" && (
             <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4 max-w-5xl mx-auto w-full">
-              {loadingCerts
-                ? Array.from({ length: 6 }).map((_, i) => <CertSkeleton key={i} />)
-                : certificates.length === 0
-                ? (
-                  <div className="col-span-3 text-center text-white/30 py-16">
-                    <p className="text-sm">Belum ada sertifikat.</p>
-                  </div>
-                )
-                : certificates.map((c) => (
+              {loadingCerts ? (
+                Array.from({ length: 6 }).map((_, i) => (
+                  <CertSkeleton key={i} />
+                ))
+              ) : certificates.length === 0 ? (
+                <div className="col-span-3 text-center text-white/30 py-16">
+                  <p className="text-sm">Belum ada sertifikat.</p>
+                </div>
+              ) : (
+                certificates.map((c) => (
                   <button
                     key={c.id}
                     onClick={() => setSelectedCert(c)}
@@ -451,47 +527,75 @@ export default function Portofolio() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
                         <div>
-                          <span className="text-[10px] text-red-400 font-semibold tracking-widest uppercase block">{c.issuer}</span>
-                          <h4 className="text-white font-bold text-sm mt-0.5">{c.title}</h4>
+                          <span className="text-[10px] text-red-400 font-semibold tracking-widest uppercase block">
+                            {c.issuer}
+                          </span>
+                          <h4 className="text-white font-bold text-sm mt-0.5">
+                            {c.title}
+                          </h4>
                         </div>
                       </div>
                     </div>
                     <div className="p-4 flex items-center justify-between border-t border-white/5">
                       <div>
-                        <p className="text-white font-semibold text-sm leading-tight">{c.title}</p>
-                        <p className="text-white/40 text-xs mt-0.5">{c.issuer}</p>
+                        <p className="text-white font-semibold text-sm leading-tight">
+                          {c.title}
+                        </p>
+                        <p className="text-white/40 text-xs mt-0.5">
+                          {c.issuer}
+                        </p>
                       </div>
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4 text-white/30 group-hover:text-red-400 transition-colors duration-300 shrink-0 ml-3">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        className="w-4 h-4 text-white/30 group-hover:text-red-400 transition-colors duration-300 shrink-0 ml-3"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6"
+                        />
                       </svg>
                     </div>
                   </button>
-                ))}
+                ))
+              )}
             </div>
           )}
 
           {/* Tech Stack View */}
           {activeTab === "tech" && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto w-full">
-              {loadingTech
-                ? Array.from({ length: 3 }).map((_, i) => (
-                  <div key={i} className="p-6 rounded-2xl border border-white/5 bg-black/30 animate-pulse flex flex-col gap-6">
+              {loadingTech ? (
+                Array.from({ length: 3 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="p-6 rounded-2xl border border-white/5 bg-black/30 animate-pulse flex flex-col gap-6"
+                  >
                     <div className="h-4 bg-white/5 rounded w-1/2" />
                     <div className="grid grid-cols-3 gap-3">
                       {Array.from({ length: 6 }).map((_, j) => (
-                        <div key={j} className="aspect-square bg-white/5 rounded-xl" />
+                        <div
+                          key={j}
+                          className="aspect-square bg-white/5 rounded-xl"
+                        />
                       ))}
                     </div>
                   </div>
                 ))
-                : techStack.length === 0
-                ? (
-                  <div className="col-span-3 text-center text-white/30 py-16">
-                    <p className="text-sm">Belum ada data tech stack.</p>
-                  </div>
-                )
-                : techStack.map((cat) => (
-                  <div key={cat.id} className="p-6 rounded-2xl border border-white/5 bg-black/30 flex flex-col gap-6 shadow-xl">
+              ) : techStack.length === 0 ? (
+                <div className="col-span-3 text-center text-white/30 py-16">
+                  <p className="text-sm">Belum ada data tech stack.</p>
+                </div>
+              ) : (
+                techStack.map((cat) => (
+                  <div
+                    key={cat.id}
+                    className="p-6 rounded-2xl border border-white/5 bg-black/30 flex flex-col gap-6 shadow-xl"
+                  >
                     <h4 className="text-white font-bold text-base uppercase tracking-wider border-b border-white/5 pb-3 text-red-400/90">
                       {cat.category}
                     </h4>
@@ -499,29 +603,38 @@ export default function Portofolio() {
                       {cat.skills.map((skill) => {
                         const iconUrl = getTechIcon(skill);
                         return (
-                          <div key={skill} className="flex flex-col items-center justify-center p-3 rounded-xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.06] hover:border-red-500/20 transition-all duration-300 aspect-square text-center">
+                          <div
+                            key={skill}
+                            className="flex flex-col items-center justify-center p-3 rounded-xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.06] hover:border-red-500/20 transition-all duration-300 aspect-square text-center"
+                          >
                             {iconUrl ? (
                               <img
                                 src={iconUrl}
                                 alt={skill}
                                 className="w-8 h-8 object-contain mb-2"
-                                style={isDarkIcon(skill) ? { filter: "invert(1) brightness(2)" } : undefined}
+                                style={
+                                  isDarkIcon(skill)
+                                    ? { filter: "invert(1) brightness(2)" }
+                                    : undefined
+                                }
                               />
                             ) : (
                               <div className="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center mb-2 text-red-400 font-bold text-xs shrink-0">
                                 {skill.slice(0, 2).toUpperCase()}
                               </div>
                             )}
-                            <span className="text-white/60 text-[10px] font-medium truncate max-w-full px-0.5">{skill}</span>
+                            <span className="text-white/60 text-[10px] font-medium truncate max-w-full px-0.5">
+                              {skill}
+                            </span>
                           </div>
                         );
                       })}
                     </div>
                   </div>
-                ))}
+                ))
+              )}
             </div>
           )}
-
         </div>
       </div>
 
@@ -542,8 +655,19 @@ export default function Portofolio() {
               className="absolute top-4 right-4 z-20 p-2 rounded-xl bg-black/50 border border-white/10 text-white/60 hover:text-white hover:border-red-400/40 transition-all duration-200"
               aria-label="Close"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                className="w-5 h-5"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M6 18L18 6M6 6l12 12"
+                />
               </svg>
             </button>
 
@@ -560,9 +684,15 @@ export default function Portofolio() {
             <div className="p-6 border-t border-white/5">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
-                  <span className="text-[10px] text-red-400 font-semibold tracking-widest uppercase block">{selectedCert.issuer}</span>
-                  <h3 className="text-white font-bold text-lg mt-1">{selectedCert.title}</h3>
-                  <span className="text-white/40 text-xs">{selectedCert.date}</span>
+                  <span className="text-[10px] text-red-400 font-semibold tracking-widest uppercase block">
+                    {selectedCert.issuer}
+                  </span>
+                  <h3 className="text-white font-bold text-lg mt-1">
+                    {selectedCert.title}
+                  </h3>
+                  <span className="text-white/40 text-xs">
+                    {selectedCert.date}
+                  </span>
                 </div>
                 <a
                   href={selectedCert.credentialUrl}
@@ -570,8 +700,19 @@ export default function Portofolio() {
                   rel="noopener noreferrer"
                   className="shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-medium hover:bg-red-500/20 transition-all duration-200"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    className="w-4 h-4"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
+                    />
                   </svg>
                   Buka Penuh
                 </a>

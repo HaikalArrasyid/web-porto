@@ -6,9 +6,11 @@ import Link from "next/link";
 
 export default function Hero() {
   return (
-    <section id="hero" className="min-h-screen flex items-center justify-center relative px-6 py-24 lg:py-0">
+    <section
+      id="hero"
+      className="min-h-screen flex items-center justify-center relative px-6 py-24 lg:py-0"
+    >
       <div className="container mx-auto flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-16 xl:gap-24 w-full">
-        
         {/* Left Column: Text Content */}
         <div className="text-center lg:text-left flex flex-col items-center lg:items-start w-full lg:w-auto max-w-xl lg:max-w-2xl">
           <div className="relative inline-block">
@@ -28,10 +30,7 @@ export default function Hero() {
           <h1 className="text-xl sm:text-2xl md:text-4xl mb-6 mt-6">
             <TextType
               as="span"
-              text={[
-                "Web Developer.",
-                "Photographer."
-              ]}
+              text={["Web Developer.", "Photographer."]}
               typingSpeed={40}
               deletingSpeed={50}
               pauseDuration={1800}
@@ -45,18 +44,23 @@ export default function Hero() {
           </h1>
 
           <p className="text-white/70 text-sm sm:text-base md:text-lg mb-8 max-w-sm sm:max-w-xl lg:max-w-2xl leading-relaxed px-4 sm:px-0 mx-auto lg:mx-0">
-            A Full Stack Developer student with a growing interest in building web application systems and collaborating within teams to bring ideas to life. Learning by building real projects with Next.js and NestJS, with an additional skill in professional photography.
+            A Full Stack Developer student with a growing interest in building
+            web application systems and collaborating within teams to bring
+            ideas to life. Learning by building real projects with Next.js and
+            NestJS, with an additional skill in professional photography.
           </p>
 
           <div className="flex flex-wrap justify-center lg:justify-start gap-2.5 w-full">
-            {["Next.Js", "TypeScript", "Firebase", "Tailwind", "NestJS",].map((tech) => (
-              <span
-                key={tech}
-                className="px-4 py-1 text-sm rounded-full bg-white/5 border border-white/10 text-white/80 hover:bg-white/10 transition-colors duration-300"
-              >
-                {tech}
-              </span>
-            ))}
+            {["Next.Js", "TypeScript", "Firebase", "Tailwind", "NestJS"].map(
+              (tech) => (
+                <span
+                  key={tech}
+                  className="px-4 py-1 text-sm rounded-full bg-white/5 border border-white/10 text-white/80 hover:bg-white/10 transition-colors duration-300"
+                >
+                  {tech}
+                </span>
+              ),
+            )}
           </div>
 
           <div className="flex flex-wrap justify-center lg:justify-start gap-6 mt-8 w-full">
@@ -109,7 +113,11 @@ export default function Hero() {
           </div>
 
           <div className="flex flex-wrap justify-center lg:justify-start gap-4 mt-8 w-full">
-            <a href="https://github.com/HaikalArrasyid" target="_blank" className="relative group">
+            <a
+              href="https://github.com/HaikalArrasyid"
+              target="_blank"
+              className="relative group"
+            >
               <div className="pointer-events-none absolute -inset-1 rounded-lg bg-red-400/20 blur-md group-hover:bg-red-500/35 transition duration-300" />
               <div className="relative px-3 py-3 rounded-lg bg-black/10 border border-white/10 hover:scale-110 transition-transform duration-300">
                 <svg
@@ -124,7 +132,11 @@ export default function Hero() {
                 </svg>
               </div>
             </a>
-            <a href="https://www.linkedin.com/in/haikal-arrasyid" target="_blank" className="relative group">
+            <a
+              href="https://www.linkedin.com/in/haikal-arrasyid"
+              target="_blank"
+              className="relative group"
+            >
               <div className="pointer-events-none absolute -inset-1 rounded-lg bg-red-400/20 blur-md group-hover:bg-red-500/35 transition duration-300" />
               <div className="relative px-3 py-3 rounded-lg bg-black/10 border border-white/10 hover:scale-110 transition-transform duration-300">
                 <svg
@@ -139,7 +151,11 @@ export default function Hero() {
                 </svg>
               </div>
             </a>
-            <a href="https://www.instagram.com/namakuhaikall/" target="_blank" className="relative group">
+            <a
+              href="https://www.instagram.com/namakuhaikall/"
+              target="_blank"
+              className="relative group"
+            >
               <div className="pointer-events-none absolute -inset-1 rounded-lg bg-red-400/20 blur-md group-hover:bg-red-500/35 transition duration-300" />
               <div className="relative px-3 py-3 rounded-lg bg-black/10 border border-white/10 hover:scale-110 transition-transform duration-300">
                 <svg
@@ -162,10 +178,9 @@ export default function Hero() {
           {/* Decorative Blur Backgrounds */}
           <div className="absolute w-80 h-80 bg-red-500/25 rounded-full blur-3xl -z-10 animate-pulse duration-5000" />
           <div className="absolute w-72 h-72 bg-amber-500/10 rounded-full blur-3xl -z-10 translate-x-12 -translate-y-12" />
-          
+
           {/* Main Stack Container */}
           <div className="relative w-full max-w-[500px] md:w-[480px] lg:w-[500px] aspect-[4/3] flex items-start justify-start select-none">
-            
             {/* 1. Base Layer: Code Editor Window */}
             <div className="w-[90%] aspect-[1.3] rounded-2xl border border-white/10 bg-zinc-950/90 backdrop-blur-md p-6 shadow-[0_0_40px_rgba(239,68,68,0.05)] hover:shadow-[0_0_50px_rgba(239,68,68,0.15)] flex flex-col justify-between transform -rotate-1 hover:rotate-0 hover:border-red-500/35 transition-all duration-500">
               {/* IDE Header */}
@@ -174,19 +189,45 @@ export default function Hero() {
                   <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
-                  <span className="text-white/80 text-[11px] font-mono ml-2">app/api/route.ts</span>
+                  <span className="text-white/80 text-[11px] font-mono ml-2">
+                    app/api/route.ts
+                  </span>
                 </div>
-                <div className="text-white/40 text-[10px] font-mono">TypeScript</div>
+                <div className="text-white/40 text-[10px] font-mono">
+                  TypeScript
+                </div>
               </div>
 
               {/* IDE Code Content */}
               <div className="flex-1 font-mono text-[11px] sm:text-xs leading-relaxed text-left mt-4 space-y-1.5">
-                <div><span className="text-red-400">import</span> &#123; <span className="text-zinc-200">NextResponse</span> &#125; <span className="text-red-400">from</span> <span className="text-amber-200/90">"next/server"</span>;</div>
-                <div><span className="text-red-400">import</span> &#123; <span className="text-zinc-200">db</span> &#125; <span className="text-red-400">from</span> <span className="text-amber-200/90">"@/firebase"</span>;</div>
+                <div>
+                  <span className="text-red-400">import</span> &#123;{" "}
+                  <span className="text-zinc-200">NextResponse</span> &#125;{" "}
+                  <span className="text-red-400">from</span>{" "}
+                  <span className="text-amber-200/90">"next/server"</span>;
+                </div>
+                <div>
+                  <span className="text-red-400">import</span> &#123;{" "}
+                  <span className="text-zinc-200">db</span> &#125;{" "}
+                  <span className="text-red-400">from</span>{" "}
+                  <span className="text-amber-200/90">"@/firebase"</span>;
+                </div>
                 <div className="text-zinc-500">// Fullstack API Handler</div>
-                <div><span className="text-red-400">export async function</span> <span className="text-amber-300">GET</span>() &#123;</div>
-                <div className="pl-4"><span className="text-red-400">const</span> res = <span className="text-red-400">await</span> db.<span className="text-zinc-200">fetch</span>();</div>
-                <div className="pl-4"><span className="text-red-400">return</span> <span className="text-zinc-200">NextResponse</span>.<span className="text-zinc-200">json</span>(&#123; res &#125;);</div>
+                <div>
+                  <span className="text-red-400">export async function</span>{" "}
+                  <span className="text-amber-300">GET</span>() &#123;
+                </div>
+                <div className="pl-4">
+                  <span className="text-red-400">const</span> res ={" "}
+                  <span className="text-red-400">await</span> db.
+                  <span className="text-zinc-200">fetch</span>();
+                </div>
+                <div className="pl-4">
+                  <span className="text-red-400">return</span>{" "}
+                  <span className="text-zinc-200">NextResponse</span>.
+                  <span className="text-zinc-200">json</span>(&#123; res
+                  &#125;);
+                </div>
                 <div>&#125;</div>
               </div>
 
@@ -206,17 +247,21 @@ export default function Hero() {
               <div className="flex items-center justify-between border-b border-white/10 pb-2">
                 <div className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                  <span className="text-white/80 text-[10px] font-mono tracking-wider font-semibold">RAW VIEW</span>
+                  <span className="text-white/80 text-[10px] font-mono tracking-wider font-semibold">
+                    RAW VIEW
+                  </span>
                 </div>
-                <span className="text-[8.5px] text-white/40 font-mono">AF-S</span>
+                <span className="text-[8.5px] text-white/40 font-mono">
+                  AF-S
+                </span>
               </div>
 
               {/* Viewfinder Display Box */}
               <div className="flex-1 rounded-lg border border-white/15 bg-zinc-950 relative flex flex-col items-center justify-center overflow-hidden my-2.5 min-h-[90px]">
                 {/* Dummy Photographic Image inside Viewfinder */}
-                <img 
-                  src="/assets/foto hero.jpg" 
-                  alt="Viewfinder target photography preview" 
+                <img
+                  src="/assets/foto hero.jpg"
+                  alt="Viewfinder target photography preview"
                   className="absolute inset-0 w-full h-full object-cover brightness-[0.65] contrast-[1.1]"
                 />
 
@@ -225,7 +270,7 @@ export default function Hero() {
                 <div className="absolute top-1.5 right-1.5 w-2 h-2 border-t border-r border-white/60 z-10" />
                 <div className="absolute bottom-1.5 left-1.5 w-2 h-2 border-b border-l border-white/60 z-10" />
                 <div className="absolute bottom-1.5 right-1.5 w-2 h-2 border-b border-r border-white/60 z-10" />
-                
+
                 {/* Center target indicator */}
                 <div className="w-4 h-4 rounded-full border border-dashed border-white/50 flex items-center justify-center z-10">
                   <span className="text-white/80 text-[8px] font-light">+</span>
@@ -249,7 +294,7 @@ export default function Hero() {
             </div>
 
             {/* Floating Pills - Positions modified to surround the stacked group */}
-            
+
             {/* Top-Left: Next.js */}
             <div className="absolute -top-5 -left-5 px-3 py-1 rounded-full bg-[#0c0517]/95 border border-white/15 text-white/95 text-[10.5px] font-mono flex items-center gap-1.5 shadow-xl hover:border-red-400/50 transition-all duration-300">
               <span className="text-red-450 font-semibold">&lt;/&gt;</span>
@@ -258,32 +303,67 @@ export default function Hero() {
 
             {/* Top-Right: 50mm Lens */}
             <div className="absolute top-4 right-1 px-3 py-1 rounded-full bg-[#0c0517]/95 border border-white/15 text-white/95 text-[10.5px] font-mono flex items-center gap-1.5 shadow-xl hover:border-red-400/50 transition-all duration-300">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" className="w-3.5 h-3.5 text-red-400">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
-                <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                className="w-3.5 h-3.5 text-red-400"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"
+                />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z"
+                />
               </svg>
               <span>50mm f/1.8</span>
             </div>
 
             {/* Bottom-Right: Lightroom */}
             <div className="absolute -bottom-8 right-24 px-3 py-1 rounded-full bg-[#0c0517]/95 border border-white/15 text-white/95 text-[10.5px] font-mono flex items-center gap-1.5 shadow-xl hover:border-red-400/50 transition-all duration-300 z-20">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" className="w-3.5 h-3.5 text-red-400">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 21m0 0l-.813-5.096L9 21zm0 0h-.75m.75 0h.75m-.75 0l3.75-18 3.75 18" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                className="w-3.5 h-3.5 text-red-400"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M9.813 15.904L9 21m0 0l-.813-5.096L9 21zm0 0h-.75m.75 0h.75m-.75 0l3.75-18 3.75 18"
+                />
               </svg>
               <span>Lightroom Edit</span>
             </div>
 
             {/* Bottom-Left: NestJS */}
             <div className="absolute bottom-4 -left-8 px-3 py-1 rounded-full bg-[#0c0517]/95 border border-white/15 text-white/95 text-[10.5px] font-mono flex items-center gap-1.5 shadow-xl hover:border-red-400/50 transition-all duration-300">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" className="w-3.5 h-3.5 text-red-400">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-.778.099-1.533.284-2.253" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                className="w-3.5 h-3.5 text-red-400"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-.778.099-1.533.284-2.253"
+                />
               </svg>
               <span>NestJS API</span>
             </div>
-
           </div>
         </div>
-
       </div>
     </section>
   );
