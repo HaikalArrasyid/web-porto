@@ -4,6 +4,10 @@ import React from "react";
 import TextType from "../typeeffect";
 import Link from "next/link";
 
+
+// section hero
+
+
 export default function Hero() {
   return (
     <section
